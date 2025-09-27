@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview System Backend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .api-info {
+            background-color: #e8f4fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .endpoint {
+            background-color: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+            font-family: monospace;
+        }
+        .method {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Interview System Backend</h1>
+        
+        <div class="status">
+            ✅ API REST está funcionando!
+        </div>
+        
+        <div class="api-info">
+            <h2>📋 Endpoints Disponíveis</h2>
+            
+            <h3>👥 Usuários (/api/users)</h3>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/users - Lista todos os usuários
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/users/active - Lista usuários ativos
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/users/{id} - Busca usuário por ID
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/users/role/{role} - Lista por role (CANDIDATE, INTERVIEWER, ADMIN)
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span> /api/users - Cria novo usuário
+            </div>
+            <div class="endpoint">
+                <span class="method">PUT</span> /api/users/{id} - Atualiza usuário
+            </div>
+            <div class="endpoint">
+                <span class="method">DELETE</span> /api/users/{id} - Remove usuário
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/users/stats - Estatísticas dos usuários
+            </div>
+            
+            <h3>📅 Entrevistas (/api/interviews)</h3>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/interviews - Lista todas as entrevistas
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/interviews/today - Entrevistas de hoje
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/interviews/upcoming - Próximas entrevistas
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/interviews/{id} - Busca entrevista por ID
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/interviews/candidate/{id} - Por candidato
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/interviews/interviewer/{id} - Por entrevistador
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span> /api/interviews - Cria nova entrevista
+            </div>
+            <div class="endpoint">
+                <span class="method">PUT</span> /api/interviews/{id} - Atualiza entrevista
+            </div>
+            <div class="endpoint">
+                <span class="method">PUT</span> /api/interviews/{id}/feedback - Adiciona feedback
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/interviews/stats - Estatísticas das entrevistas
+            </div>
+        </div>
+        
+        <div class="api-info">
+            <h2>🔧 Tecnologias Utilizadas</h2>
+            <ul>
+                <li><strong>Java EE 8</strong> - Plataforma enterprise</li>
+                <li><strong>JAX-RS (Jersey)</strong> - API REST</li>
+                <li><strong>Jackson</strong> - Serialização JSON</li>
+                <li><strong>Maven</strong> - Gerenciamento de dependências</li>
+                <li><strong>Apache Tomcat</strong> - Servidor de aplicação</li>
+            </ul>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px; color: #666;">
+            <em>Sistema desenvolvido para demonstração de habilidades Java EE</em>
+        </p>
+    </div>
+</body>
+</html>
+

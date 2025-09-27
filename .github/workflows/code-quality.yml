@@ -1,0 +1,197 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  code-quality:
+    name: Code Quality Analysis
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0  # Shallow clones should be disabled for better analysis
+        
+    - name: Set up JDK 11
+      uses: actions/setup-java@v4
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+        
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 8
+        
+    - name: Cache SonarCloud packages
+      uses: actions/cache@v4
+      with:
+        path: ~/.sonar/cache
+        key: ${{ runner.os }}-sonar
+        restore-keys: ${{ runner.os }}-sonar
+        
+    - name: Cache Maven dependencies
+      uses: actions/cache@v4
+      with:
+        path: ~/.m2
+        key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+        restore-keys: ${{ runner.os }}-m2
+        
+    - name: Install frontend dependencies
+      run: |
+        cd frontend/interview-frontend
+        pnpm install
+        
+    - name: Run backend tests with coverage
+      run: |
+        cd backend/interview-backend
+        mvn clean verify
+        
+    - name: Run frontend tests with coverage
+      run: |
+        cd frontend/interview-frontend
+        pnpm test:coverage --run
+        
+    - name: SonarCloud Scan
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      run: |
+        # Exemplo de configuração SonarCloud
+        echo "SonarCloud analysis would run here"
+        echo "Analyzing Java backend and TypeScript frontend"
+        
+    - name: Upload coverage reports
+      uses: codecov/codecov-action@v4
+      with:
+        files: |
+          backend/interview-backend/target/site/jacoco/jacoco.xml
+          frontend/interview-frontend/coverage/lcov.info
+        flags: unittests
+        name: codecov-umbrella
+        fail_ci_if_error: false
+
+  dependency-check:
+    name: Dependency Security Check
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up JDK 11
+      uses: actions/setup-java@v4
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+        
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 8
+        
+    - name: Check backend dependencies
+      run: |
+        cd backend/interview-backend
+        mvn dependency-check:check
+        
+    - name: Check frontend dependencies
+      run: |
+        cd frontend/interview-frontend
+        pnpm install
+        pnpm audit
+        
+    - name: Upload dependency check results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: dependency-check-report
+        path: |
+          backend/interview-backend/target/dependency-check-report.html
+          frontend/interview-frontend/pnpm-audit.json
+
+  lint-and-format:
+    name: Lint and Format Check
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 8
+        
+    - name: Install frontend dependencies
+      run: |
+        cd frontend/interview-frontend
+        pnpm install
+        
+    - name: Run ESLint
+      run: |
+        cd frontend/interview-frontend
+        pnpm lint
+        
+    - name: Check TypeScript types
+      run: |
+        cd frontend/interview-frontend
+        npx tsc --noEmit
+        
+    - name: Check Java code style (Checkstyle)
+      run: |
+        cd backend/interview-backend
+        # Exemplo: mvn checkstyle:check
+        echo "Java code style check would run here"
+
+  performance-test:
+    name: Performance Tests
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up JDK 11
+      uses: actions/setup-java@v4
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+        
+    - name: Build and start application
+      run: |
+        cd backend/interview-backend
+        mvn clean package -DskipTests
+        echo "Application would be started here for performance testing"
+        
+    - name: Run JMeter performance tests
+      run: |
+        echo "JMeter performance tests would run here"
+        echo "Testing API endpoints under load"
+        
+    - name: Run Lighthouse CI for frontend
+      run: |
+        echo "Lighthouse CI would run here"
+        echo "Testing frontend performance, accessibility, and SEO"
+
