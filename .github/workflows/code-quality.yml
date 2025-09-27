@@ -72,7 +72,7 @@ jobs:
         echo "Analyzing Java backend and TypeScript frontend"
         
     - name: Upload coverage reports
-      uses: codecov/codecov-action@v4
+      uses: codecov/codecov-action@v5
       with:
         files: |
           backend/interview-backend/target/site/jacoco/jacoco.xml
